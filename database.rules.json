@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "articles": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true",
+      "$articleId": {
+        ".validate": "newData.hasChildren(['title', 'description', 'content', 'category', 'publishedAt'])"
+      }
+    },
+    "users": {
+      ".read": "auth != null && auth.token.admin == true",
+      ".write": "auth != null",
+      "$userId": {
+        ".read": "auth != null && auth.uid == $userId",
+        ".write": "auth != null && auth.uid == $userId"
+      }
+    },
+    "payments": {
+      ".read": "auth != null && auth.token.admin == true",
+      ".write": "auth != null"
+    }
+  }
+}
